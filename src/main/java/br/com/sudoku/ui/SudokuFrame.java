@@ -128,9 +128,11 @@ public class SudokuFrame extends JFrame {
     }
 
     private void startGame() {
-        service.getBoard().start();
+        service.startNewGame();
+        selectedRow = -1;
+        selectedCol = -1;
         refreshBoard();
-        JOptionPane.showMessageDialog(this, "Novo jogo iniciado com os números fixos.");
+        JOptionPane.showMessageDialog(this, "Novo jogo aleatório iniciado com os números fixos.");
     }
 
     private void placeNumber() {

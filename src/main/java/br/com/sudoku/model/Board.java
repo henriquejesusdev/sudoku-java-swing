@@ -9,12 +9,17 @@ public class Board {
     private boolean started;
 
     public Board(int[][] initialValues) {
+        load(initialValues);
+    }
+
+    public void load(int[][] initialValues) {
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 int value = initialValues[row][col];
                 cells[row][col] = new Cell(value == 0 ? null : value, value != 0);
             }
         }
+        started = false;
     }
 
     public Cell getCell(int row, int col) {

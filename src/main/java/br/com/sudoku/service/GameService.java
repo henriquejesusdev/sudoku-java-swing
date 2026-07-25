@@ -14,6 +14,11 @@ public class GameService {
         return board;
     }
 
+    public void startNewGame() {
+        board.load(PuzzleGenerator.randomPuzzle());
+        board.start();
+    }
+
     public GameStatus getStatus() {
         if (!board.isStarted() && !board.hasUserEntries()) {
             return GameStatus.NAO_INICIADO;

@@ -46,4 +46,15 @@ class GameServiceTest {
         assertNull(board.getCell(0, 1).getValue());
         assertTrue(board.getCell(0, 2).getDrafts().isEmpty());
     }
+
+    @Test
+    void novoJogoAleatorioDeveGerarTabuleiroIncompletoSemConflitos() {
+        GameService service = new GameService(new Board(new int[9][9]));
+
+        service.startNewGame();
+
+        assertEquals(GameStatus.INCOMPLETO, service.getStatus());
+        assertFalse(service.hasErrors());
+        assertFalse(service.getBoard().isComplete());
+    }
 }
