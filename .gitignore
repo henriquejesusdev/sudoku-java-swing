@@ -1,0 +1,24 @@
+# Maven build output
+target/
+**/target/
+
+# Java compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE/editor files
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local/generated copies
+mnt/
